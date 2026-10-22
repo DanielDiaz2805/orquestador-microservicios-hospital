@@ -39,7 +39,7 @@ def atencion(identificador):
     cita, error, codigo = consultar(CITAS_URL, f'/citas/{identificador}')
     if error:
         return jsonify({'estado': 'ERROR', 'servicio': 'citas', 'mensaje': error}), codigo
-    laboratorio, error, codigo = consultar(LABORATORIO_URL, f'/laboratorio/{identificador}')
+    laboratorio, error, codigo = consultar(LABORATORIO_URL, f'/ordenes/{identificador}')
     if error:
         return jsonify({'estado': 'ERROR', 'servicio': 'laboratorio', 'mensaje': error}), codigo
     return jsonify({
